@@ -82,6 +82,7 @@ export const ALL_RULES: Rule[] = [
     paragraphs: [],
     points: [
       "The prize pot splits between everyone who ends the season with nothing left owing. A fined week doesn't cost you a share; it only costs you the fine.",
+      "An unpaid one does. Owe anything at the end and you are out of the split — the fines you already paid stay in the pot and are shared between the others.",
     ],
     table: [],
     ties: ["r7"],
