@@ -617,10 +617,10 @@ const MySeason: React.FC<MySeasonProps> = ({
                 >
                   <option value="">Choose a week…</option>
                   {editableWeeks.map((w) => (
-                    <option key={w.week} value={w.week} disabled={w.settled}>
+                    <option key={w.week} value={w.week} disabled={w.settled && !admin}>
                       Week {w.week} — {credit(w.credits)}/{needed} {w.outcome}
                       {w.fine ? ` · ${rupees(w.fine)}` : ""}
-                      {w.settled ? " · paid, locked" : ""}
+                      {w.settled ? (admin ? " · paid" : " · paid, locked") : ""}
                     </option>
                   ))}
                 </select>
@@ -641,10 +641,18 @@ const MySeason: React.FC<MySeasonProps> = ({
                     fine for it follows — this is the record everyone else reads.
                   </p>
                   {editableWeeks.some((w) => w.settled) ? (
-                    <p className="text-xs text-ink-faint mt-1">
-                      Weeks you have already paid for are locked. Ask whoever runs the season
-                      to change one — the money has moved.
-                    </p>
+                    admin ? (
+                      // The server lets an admin rewrite a paid week; this says what it costs.
+                      <p className="text-xs text-owed-600 mt-1">
+                        A week marked paid can be corrected here. Clearing one voids its fine, and
+                        the payment goes with it — record that money against another week yourself.
+                      </p>
+                    ) : (
+                      <p className="text-xs text-ink-faint mt-1">
+                        Weeks you have already paid for are locked. Ask whoever runs the season
+                        to change one — the money has moved.
+                      </p>
+                    )
                   ) : null}
                 </>
               ) : (
